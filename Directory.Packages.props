@@ -8,6 +8,6 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
-    <PackageVersion Include="TravelGuideDbPart.Db" Version="0.0.9830.37906" />
+    <PackageVersion Include="TravelGuideDbPart.Db" Version="0.0.9831.30457" />
   </ItemGroup>
 </Project>
