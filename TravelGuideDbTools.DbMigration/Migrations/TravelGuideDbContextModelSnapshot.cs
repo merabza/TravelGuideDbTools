@@ -16,7 +16,7 @@ partial class TravelGuideDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261212185419_CarcassAndMinDistanceTimes";
+    public override string LastMigrationId => "20261213152115_VisitsNoCascadeDelete";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1252,13 +1252,13 @@ partial class TravelGuideDbContextModelSnapshot : ModelSnapshot
                 b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", null)
                     .WithMany()
                     .HasForeignKey("LocationId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
                 b.HasOne("TravelGuideCore.Domain.MotorcycleModels.MotorcycleModel", null)
                     .WithMany()
                     .HasForeignKey("MotorcycleId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
             });
 
