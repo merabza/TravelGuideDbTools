@@ -8,724 +8,1300 @@ using TravelGuideDbPart.Db;
 
 #nullable disable
 
-namespace TravelGuideDbTools.DbMigration.Migrations
+namespace TravelGuideDbTools.DbMigration.Migrations;
+
+[DbContext(typeof(TravelGuideDbContext))]
+partial class TravelGuideDbContextModelSnapshot : ModelSnapshot
 {
-    [DbContext(typeof(TravelGuideDbContext))]
-    partial class TravelGuideDbContextModelSnapshot : ModelSnapshot
+    // If you encounter a merge conflict in the line below, it means you need to
+    // discard one of the migration branches and recreate its migrations on top of
+    // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
+    public override string LastMigrationId => "20261212185419_CarcassAndMinDistanceTimes";
+
+    protected override void BuildModel(ModelBuilder modelBuilder)
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
-        {
 #pragma warning disable 612, 618
-            modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.12")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
+        modelBuilder
+            .HasAnnotation("ProductVersion", "11.0.1")
+            .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+        SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("TravelGuideCore.Domain.CategoryModels.CategoryModel", b =>
-                {
-                    b.Property<int>("CategoryId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+        modelBuilder.Entity("BackendCarcass.Application.MasterData.Models.ReturnValueModel", b =>
+            {
+                b.Property<int>("Id")
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoryId"));
+                b.Property<string>("Key")
+                    .HasMaxLength(512)
+                    .HasColumnType("nvarchar(512)");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                b.Property<string>("Name")
+                    .HasMaxLength(512)
+                    .HasColumnType("nvarchar(512)");
 
-                    b.HasKey("CategoryId");
+                b.Property<int?>("ParentId")
+                    .HasColumnType("int");
 
-                    b.HasIndex("Name")
-                        .IsUnique();
+                b.ToTable((string)null);
 
-                    b.ToTable("Categories", (string)null);
-                });
+                b.ToView(null, (string)null);
+            });
 
-            modelBuilder.Entity("TravelGuideCore.Domain.DistancesByPlaces.DistanceByPlace", b =>
-                {
-                    b.Property<int>("DistanceByPlaceId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+        modelBuilder.Entity("BackendCarcass.Application.MasterData.Models.SrvModel", b =>
+            {
+                b.Property<int>("Id")
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DistanceByPlaceId"));
+                b.Property<string>("Name")
+                    .HasMaxLength(512)
+                    .HasColumnType("nvarchar(512)");
 
-                    b.Property<int>("Distance")
-                        .HasColumnType("int");
+                b.ToTable((string)null);
 
-                    b.Property<int>("FromPointId")
-                        .HasColumnType("int");
+                b.ToView(null, (string)null);
+            });
 
-                    b.Property<int>("PlaceId")
-                        .HasColumnType("int");
+        modelBuilder.Entity("BackendCarcass.Domain.AppClaims.AppClaim", b =>
+            {
+                var aclId = b.Property<int>("AclId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.HasKey("DistanceByPlaceId");
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(aclId);
 
-                    b.HasIndex("FromPointId");
+                b.Property<string>("AclKey")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.HasIndex("PlaceId", "FromPointId")
-                        .IsUnique();
+                b.Property<string>("AclName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.ToTable("DistanceByPlaces", (string)null);
-                });
+                b.HasKey("AclId");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.FromPointModels.FromPointModel", b =>
-                {
-                    b.Property<int>("FromPointId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.HasIndex("AclKey")
+                    .IsUnique();
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FromPointId"));
+                b.ToTable("AppClaims");
+            });
 
-                    b.Property<int?>("LocationId")
-                        .HasColumnType("int");
+        modelBuilder.Entity("BackendCarcass.Domain.CrudRightTypes.CrudRightType", b =>
+            {
+                var crtId = b.Property<int>("CrtId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(crtId);
 
-                    b.HasKey("FromPointId");
+                b.Property<string>("CrtKey")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.HasIndex("LocationId");
+                b.Property<string>("CrtName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.HasIndex("Name")
-                        .IsUnique();
+                b.HasKey("CrtId");
 
-                    b.ToTable("FromPoints", (string)null);
-                });
+                b.HasIndex("CrtKey")
+                    .IsUnique();
 
-            modelBuilder.Entity("TravelGuideCore.Domain.LocationModels.LocationModel", b =>
-                {
-                    b.Property<int>("LocationId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.ToTable("CrudRightTypes");
+            });
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("LocationId"));
+        modelBuilder.Entity("BackendCarcass.Domain.DataTypes.DataType", b =>
+            {
+                var dtId = b.Property<int>("DtId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.Property<double>("Latitude")
-                        .HasColumnType("float");
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(dtId);
 
-                    b.Property<double>("Longitude")
-                        .HasColumnType("float");
+                b.Property<string>("DtGridRulesJson")
+                    .HasColumnType("ntext");
 
-                    b.HasKey("LocationId");
+                b.Property<string>("DtIdFieldName")
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.HasIndex("Latitude", "Longitude")
-                        .IsUnique();
+                b.Property<string>("DtKeyFieldName")
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.ToTable("Locations", (string)null);
-                });
+                b.Property<int?>("DtManyToManyJoinChildDataTypeId")
+                    .HasColumnType("int");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.MonthModels.MonthModel", b =>
-                {
-                    b.Property<int>("MonthId")
-                        .HasColumnType("int");
+                b.Property<int?>("DtManyToManyJoinParentDataTypeId")
+                    .HasColumnType("int");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                b.Property<string>("DtName")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.HasKey("MonthId");
+                b.Property<string>("DtNameFieldName")
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.HasIndex("Name")
-                        .IsUnique();
+                b.Property<string>("DtNameGenitive")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.ToTable("Months", (string)null);
-                });
+                b.Property<string>("DtNameNominative")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.MotorcycleModels.MotorcycleModel", b =>
-                {
-                    b.Property<int>("MotorcycleId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.Property<int?>("DtParentDataTypeId")
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MotorcycleId"));
+                b.Property<string>("DtTable")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.Property<string>("Manufacturer")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                b.HasKey("DtId");
 
-                    b.Property<string>("Model")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                b.HasIndex("DtManyToManyJoinChildDataTypeId");
 
-                    b.Property<string>("MotorcycleKey")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                b.HasIndex("DtManyToManyJoinParentDataTypeId");
 
-                    b.Property<int>("ReleaseYear")
-                        .HasColumnType("int");
+                b.HasIndex("DtParentDataTypeId");
 
-                    b.Property<string>("StateNumber")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                b.HasIndex("DtTable")
+                    .IsUnique();
 
-                    b.HasKey("MotorcycleId");
+                b.ToTable("DataTypes");
+            });
 
-                    b.HasIndex("MotorcycleKey")
-                        .IsUnique();
+        modelBuilder.Entity("BackendCarcass.Domain.EmailVerifications.EmailVerification", b =>
+            {
+                var evfId = b.Property<int>("EvfId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.ToTable("Motorcycles", (string)null);
-                });
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(evfId);
 
-            modelBuilder.Entity("TravelGuideCore.Domain.MunicipalityModels.MunicipalityModel", b =>
-                {
-                    b.Property<int>("MunicipalityId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.Property<int>("Attempts")
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MunicipalityId"));
+                b.Property<string>("CodeHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime");
 
-                    b.HasKey("MunicipalityId");
+                b.Property<DateTime>("ExpiresAt")
+                    .HasColumnType("datetime");
 
-                    b.HasIndex("Name")
-                        .IsUnique();
+                b.Property<string>("LinkTokenHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
 
-                    b.ToTable("Municipalities", (string)null);
-                });
+                b.Property<int>("Purpose")
+                    .HasColumnType("int");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlaceModels.PlaceModel", b =>
-                {
-                    b.Property<int>("PlaceId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.Property<DateTime?>("UsedAt")
+                    .HasColumnType("datetime");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PlaceId"));
+                b.Property<int>("UserId")
+                    .HasColumnType("int");
 
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
+                b.HasKey("EvfId");
 
-                    b.Property<int?>("MunicipalityId")
-                        .HasColumnType("int");
+                b.HasIndex("UserId", "Purpose");
 
-                    b.Property<string>("Name")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                b.ToTable("EmailVerifications");
+            });
 
-                    b.Property<int?>("RegionId")
-                        .HasColumnType("int");
+        modelBuilder.Entity("BackendCarcass.Domain.ManyToManyJoins.ManyToManyJoin", b =>
+            {
+                var mmjId = b.Property<int>("MmjId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.Property<int?>("UrlId")
-                        .HasColumnType("int");
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(mmjId);
 
-                    b.HasKey("PlaceId");
+                b.Property<string>("CKey")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.HasIndex("MunicipalityId");
+                b.Property<int>("CtId")
+                    .HasColumnType("int");
 
-                    b.HasIndex("RegionId");
+                b.Property<string>("PKey")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.HasIndex("UrlId");
+                b.Property<int>("PtId")
+                    .HasColumnType("int");
 
-                    b.ToTable("Places", (string)null);
-                });
+                b.HasKey("MmjId");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlacesByBestSeasons.PlaceByBestSeason", b =>
-                {
-                    b.Property<int>("PlaceId")
-                        .HasColumnType("int");
+                b.HasIndex("CtId");
 
-                    b.Property<int>("MonthId")
-                        .HasColumnType("int");
+                b.HasIndex("PtId", "PKey", "CtId", "CKey")
+                    .IsUnique();
 
-                    b.HasKey("PlaceId", "MonthId");
+                b.ToTable("ManyToManyJoins");
+            });
 
-                    b.HasIndex("MonthId");
+        modelBuilder.Entity("BackendCarcass.Domain.MenuGroups.MenuGroup", b =>
+            {
+                var mengId = b.Property<int>("MengId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.ToTable("PlacesByBestSeasons", (string)null);
-                });
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(mengId);
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlacesByCategories.PlaceByCategory", b =>
-                {
-                    b.Property<int>("PlaceId")
-                        .HasColumnType("int");
+                b.Property<bool>("Hidden")
+                    .HasColumnType("bit");
 
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("int");
+                b.Property<string>("MengIconName")
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("PlaceId", "CategoryId");
+                b.Property<string>("MengKey")
+                    .IsRequired()
+                    .HasMaxLength(36)
+                    .HasColumnType("nvarchar(36)");
 
-                    b.HasIndex("CategoryId");
+                b.Property<string>("MengName")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.ToTable("PlacesByCategories", (string)null);
-                });
+                b.Property<short>("SortId")
+                    .HasColumnType("smallint");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlacesByLocations.PlaceByLocation", b =>
-                {
-                    b.Property<int>("PlaceId")
-                        .HasColumnType("int");
+                b.HasKey("MengId");
 
-                    b.Property<int>("LocationId")
-                        .HasColumnType("int");
+                b.HasIndex("MengKey")
+                    .IsUnique();
 
-                    b.HasKey("PlaceId", "LocationId");
+                b.ToTable("MenuGroups");
+            });
 
-                    b.HasIndex("LocationId");
+        modelBuilder.Entity("BackendCarcass.Domain.MenuItems.MenuItem", b =>
+            {
+                var menId = b.Property<int>("MenId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.ToTable("PlacesByLocations", (string)null);
-                });
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(menId);
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlacesByTags.PlaceByTag", b =>
-                {
-                    b.Property<int>("PlaceId")
-                        .HasColumnType("int");
+                b.Property<int>("MenGroupId")
+                    .HasColumnType("int");
 
-                    b.Property<int>("TagId")
-                        .HasColumnType("int");
+                b.Property<string>("MenIconName")
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("PlaceId", "TagId");
+                b.Property<string>("MenKey")
+                    .IsRequired()
+                    .HasMaxLength(72)
+                    .HasColumnType("nvarchar(72)");
 
-                    b.HasIndex("TagId");
+                b.Property<string>("MenLinkKey")
+                    .IsRequired()
+                    .HasMaxLength(72)
+                    .HasColumnType("nvarchar(72)");
 
-                    b.ToTable("PlacesByTags", (string)null);
-                });
+                b.Property<string>("MenName")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.RegionModels.RegionModel", b =>
-                {
-                    b.Property<int>("RegionId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.Property<string>("MenValue")
+                    .HasMaxLength(72)
+                    .HasColumnType("nvarchar(72)");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RegionId"));
+                b.Property<int>("SortId")
+                    .HasColumnType("int");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                b.HasKey("MenId");
 
-                    b.HasKey("RegionId");
+                b.HasIndex("MenGroupId");
 
-                    b.HasIndex("Name")
-                        .IsUnique();
+                b.HasIndex("MenKey")
+                    .IsUnique();
 
-                    b.ToTable("Regions", (string)null);
-                });
+                b.ToTable("Menu");
+            });
 
-            modelBuilder.Entity("TravelGuideCore.Domain.RouteDistanceModels.RouteDistanceModel", b =>
-                {
-                    b.Property<int>("RouteDistanceId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+        modelBuilder.Entity("BackendCarcass.Domain.RefreshTokens.RefreshToken", b =>
+            {
+                var rftId = b.Property<int>("RftId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RouteDistanceId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(rftId);
 
-                    b.Property<double>("AirDistance")
-                        .HasColumnType("float");
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime");
 
-                    b.Property<int>("EndLocationId")
-                        .HasColumnType("int");
+                b.Property<DateTime>("ExpiresAt")
+                    .HasColumnType("datetime");
 
-                    b.Property<double>("RoadDistance")
-                        .HasColumnType("float");
+                b.Property<DateTime?>("RevokedAt")
+                    .HasColumnType("datetime");
 
-                    b.Property<TimeSpan>("RoadTime")
-                        .HasColumnType("time");
+                b.Property<string>("TokenHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
 
-                    b.Property<int>("StartLocationId")
-                        .HasColumnType("int");
+                b.Property<int>("UserId")
+                    .HasColumnType("int");
 
-                    b.HasKey("RouteDistanceId");
+                b.HasKey("RftId");
 
-                    b.HasIndex("EndLocationId");
+                b.HasIndex("TokenHash")
+                    .IsUnique();
 
-                    b.HasIndex("StartLocationId", "EndLocationId")
-                        .IsUnique();
+                b.HasIndex("UserId");
 
-                    b.ToTable("RouteDistances", (string)null);
-                });
+                b.ToTable("RefreshTokens");
+            });
 
-            modelBuilder.Entity("TravelGuideCore.Domain.TagModels.TagModel", b =>
-                {
-                    b.Property<int>("TagId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+        modelBuilder.Entity("BackendCarcass.Domain.Roles.Role", b =>
+            {
+                var rolId = b.Property<int>("RolId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TagId"));
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(rolId);
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                b.Property<string>("RolKey")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
 
-                    b.HasKey("TagId");
+                b.Property<int>("RolLevel")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasDefaultValue(1000);
 
-                    b.HasIndex("Name")
-                        .IsUnique();
+                b.Property<string>("RolName")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.ToTable("Tags", (string)null);
-                });
+                b.Property<string>("RolNormalizedKey")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.TaskModels.TaskModel", b =>
-                {
-                    b.Property<int>("TaskId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.HasKey("RolId");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TaskId"));
+                b.HasIndex("RolKey")
+                    .IsUnique();
 
-                    b.Property<string>("TaskName")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                b.ToTable("Roles");
+            });
 
-                    b.HasKey("TaskId");
+        modelBuilder.Entity("BackendCarcass.Domain.Users.User", b =>
+            {
+                var usrId = b.Property<int>("UsrId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.HasIndex("TaskName")
-                        .IsUnique();
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(usrId);
 
-                    b.ToTable("Tasks", (string)null);
-                });
+                b.Property<int>("AccessFailedCount")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasDefaultValue(0);
 
-            modelBuilder.Entity("TravelGuideCore.Domain.TaskStartPoints.TaskStartPoint", b =>
-                {
-                    b.Property<int>("TspId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.Property<string>("Email")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TspId"));
+                b.Property<bool>("EmailConfirmed")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(false);
 
-                    b.Property<string>("StartPoint")
-                        .IsRequired()
-                        .HasMaxLength(2048)
-                        .HasColumnType("nvarchar(2048)");
+                b.Property<string>("FirstName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("TaskId")
-                        .HasColumnType("int");
+                b.Property<string>("FullName")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.HasKey("TspId");
+                b.Property<string>("LastName")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.HasIndex("TaskId");
+                b.Property<DateTimeOffset?>("LockoutEnd")
+                    .HasColumnType("datetimeoffset");
 
-                    b.ToTable("TaskStartPoints", (string)null);
-                });
+                b.Property<string>("NormalizedEmail")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.UrlGraphNodes.UrlGraphNode", b =>
-                {
-                    b.Property<int>("UgnId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.Property<string>("NormalizedUserName")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UgnId"));
+                b.Property<string>("PasswordHash")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
 
-                    b.Property<int>("FromUrlId")
-                        .HasColumnType("int");
+                b.Property<string>("SsoSubject")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
 
-                    b.Property<int>("GotUrlId")
-                        .HasColumnType("int");
+                b.Property<string>("UserName")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
 
-                    b.HasKey("UgnId");
+                b.HasKey("UsrId");
 
-                    b.HasIndex("GotUrlId");
+                b.HasIndex("NormalizedEmail")
+                    .IsUnique();
 
-                    b.HasIndex("FromUrlId", "GotUrlId")
-                        .IsUnique();
+                b.HasIndex("NormalizedUserName")
+                    .IsUnique();
 
-                    b.ToTable("UrlGraphNodes", (string)null);
-                });
+                b.HasIndex("SsoSubject")
+                    .IsUnique()
+                    .HasDatabaseName("IX_Users_SsoSubject")
+                    .HasFilter("[SsoSubject] IS NOT NULL");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.UrlModels.UrlModel", b =>
-                {
-                    b.Property<int>("UrlId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.ToTable("Users");
+            });
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UrlId"));
+        modelBuilder.Entity("TravelGuideCore.Domain.CategoryModels.CategoryModel", b =>
+            {
+                var categoryId = b.Property<int>("CategoryId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.Property<int>("State")
-                        .HasColumnType("int");
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(categoryId);
 
-                    b.Property<string>("Url")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("UrlHashCode")
-                        .HasColumnType("int");
+                b.HasKey("CategoryId");
 
-                    b.HasKey("UrlId");
+                b.HasIndex("Name")
+                    .IsUnique();
 
-                    b.HasIndex("UrlHashCode");
+                b.ToTable("Categories");
+            });
 
-                    b.ToTable("Urls", (string)null);
-                });
+        modelBuilder.Entity("TravelGuideCore.Domain.DistancesByPlaces.DistanceByPlace", b =>
+            {
+                var distanceByPlaceId = b.Property<int>("DistanceByPlaceId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.VisitImages.VisitImage", b =>
-                {
-                    b.Property<int>("VisitImageId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(distanceByPlaceId);
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("VisitImageId"));
+                b.Property<int>("Distance")
+                    .HasColumnType("int");
 
-                    b.Property<string>("FileName")
-                        .IsRequired()
-                        .HasMaxLength(260)
-                        .HasColumnType("nvarchar(260)");
+                b.Property<int>("FromPointId")
+                    .HasColumnType("int");
 
-                    b.Property<int>("VisitId")
-                        .HasColumnType("int");
+                b.Property<int>("PlaceId")
+                    .HasColumnType("int");
 
-                    b.HasKey("VisitImageId");
+                b.HasKey("DistanceByPlaceId");
 
-                    b.HasIndex("VisitId", "FileName")
-                        .IsUnique();
+                b.HasIndex("FromPointId");
 
-                    b.ToTable("VisitImages", (string)null);
-                });
+                b.HasIndex("PlaceId", "FromPointId")
+                    .IsUnique();
 
-            modelBuilder.Entity("TravelGuideCore.Domain.VisitModels.VisitModel", b =>
-                {
-                    b.Property<int>("VisitId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                b.ToTable("DistanceByPlaces");
+            });
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("VisitId"));
+        modelBuilder.Entity("TravelGuideCore.Domain.FromPointModels.FromPointModel", b =>
+            {
+                var fromPointId = b.Property<int>("FromPointId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.Property<string>("Comment")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(fromPointId);
 
-                    b.Property<int>("LocationId")
-                        .HasColumnType("int");
+                b.Property<int?>("LocationId")
+                    .HasColumnType("int");
 
-                    b.Property<int>("MotorcycleId")
-                        .HasColumnType("int");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.Property<DateTime>("VisitDate")
-                        .HasColumnType("datetime");
+                b.HasKey("FromPointId");
 
-                    b.HasKey("VisitId");
+                b.HasIndex("LocationId");
 
-                    b.HasIndex("LocationId");
+                b.HasIndex("Name")
+                    .IsUnique();
 
-                    b.HasIndex("MotorcycleId");
+                b.ToTable("FromPoints");
+            });
 
-                    b.ToTable("Visits", (string)null);
-                });
+        modelBuilder.Entity("TravelGuideCore.Domain.LocationModels.LocationModel", b =>
+            {
+                var locationId = b.Property<int>("LocationId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.DistancesByPlaces.DistanceByPlace", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.FromPointModels.FromPointModel", "FromPointNavigation")
-                        .WithMany()
-                        .HasForeignKey("FromPointId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(locationId);
 
-                    b.HasOne("TravelGuideCore.Domain.PlaceModels.PlaceModel", "PlaceNavigation")
-                        .WithMany("Distances")
-                        .HasForeignKey("PlaceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.Property<double>("Latitude")
+                    .HasColumnType("float");
 
-                    b.Navigation("FromPointNavigation");
+                b.Property<double>("Longitude")
+                    .HasColumnType("float");
 
-                    b.Navigation("PlaceNavigation");
-                });
+                b.HasKey("LocationId");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.FromPointModels.FromPointModel", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", "LocationNavigation")
-                        .WithMany()
-                        .HasForeignKey("LocationId");
+                b.HasIndex("Latitude", "Longitude")
+                    .IsUnique();
 
-                    b.Navigation("LocationNavigation");
-                });
+                b.ToTable("Locations");
+            });
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlaceModels.PlaceModel", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.MunicipalityModels.MunicipalityModel", "MunicipalityNavigation")
-                        .WithMany()
-                        .HasForeignKey("MunicipalityId");
+        modelBuilder.Entity("TravelGuideCore.Domain.MinDistanceTimeModels.MinDistanceTimeModel", b =>
+            {
+                var minDistanceTimeId = b.Property<int>("MinDistanceTimeId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.HasOne("TravelGuideCore.Domain.RegionModels.RegionModel", "RegionNavigation")
-                        .WithMany()
-                        .HasForeignKey("RegionId");
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(minDistanceTimeId);
 
-                    b.HasOne("TravelGuideCore.Domain.UrlModels.UrlModel", "UrlNavigation")
-                        .WithMany()
-                        .HasForeignKey("UrlId");
+                b.Property<TimeSpan>("MinDistanceTime")
+                    .HasColumnType("time");
 
-                    b.Navigation("MunicipalityNavigation");
+                b.HasKey("MinDistanceTimeId");
 
-                    b.Navigation("RegionNavigation");
+                b.HasIndex("MinDistanceTime")
+                    .IsUnique();
 
-                    b.Navigation("UrlNavigation");
-                });
+                b.ToTable("MinDistanceTimes");
+            });
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlacesByBestSeasons.PlaceByBestSeason", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.MonthModels.MonthModel", "MonthNavigation")
-                        .WithMany()
-                        .HasForeignKey("MonthId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+        modelBuilder.Entity("TravelGuideCore.Domain.MonthModels.MonthModel", b =>
+            {
+                b.Property<int>("MonthId")
+                    .HasColumnType("int");
 
-                    b.HasOne("TravelGuideCore.Domain.PlaceModels.PlaceModel", "PlaceNavigation")
-                        .WithMany("BestSeasons")
-                        .HasForeignKey("PlaceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.Navigation("MonthNavigation");
+                b.HasKey("MonthId");
 
-                    b.Navigation("PlaceNavigation");
-                });
+                b.HasIndex("Name")
+                    .IsUnique();
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlacesByCategories.PlaceByCategory", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.CategoryModels.CategoryModel", "CategoryNavigation")
-                        .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.ToTable("Months");
+            });
 
-                    b.HasOne("TravelGuideCore.Domain.PlaceModels.PlaceModel", "PlaceNavigation")
-                        .WithMany("Categories")
-                        .HasForeignKey("PlaceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+        modelBuilder.Entity("TravelGuideCore.Domain.MotorcycleModels.MotorcycleModel", b =>
+            {
+                var motorcycleId = b.Property<int>("MotorcycleId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-                    b.Navigation("CategoryNavigation");
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(motorcycleId);
 
-                    b.Navigation("PlaceNavigation");
-                });
+                b.Property<string>("Manufacturer")
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlacesByLocations.PlaceByLocation", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", "LocationNavigation")
-                        .WithMany()
-                        .HasForeignKey("LocationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.Property<string>("Model")
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-                    b.HasOne("TravelGuideCore.Domain.PlaceModels.PlaceModel", "PlaceNavigation")
-                        .WithMany("Locations")
-                        .HasForeignKey("PlaceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.Property<string>("MotorcycleKey")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-                    b.Navigation("LocationNavigation");
+                b.Property<int>("ReleaseYear")
+                    .HasColumnType("int");
 
-                    b.Navigation("PlaceNavigation");
-                });
+                b.Property<string>("StateNumber")
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlacesByTags.PlaceByTag", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.PlaceModels.PlaceModel", "PlaceNavigation")
-                        .WithMany("Tags")
-                        .HasForeignKey("PlaceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.HasKey("MotorcycleId");
 
-                    b.HasOne("TravelGuideCore.Domain.TagModels.TagModel", "TagNavigation")
-                        .WithMany()
-                        .HasForeignKey("TagId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.HasIndex("MotorcycleKey")
+                    .IsUnique();
 
-                    b.Navigation("PlaceNavigation");
+                b.ToTable("Motorcycles");
+            });
 
-                    b.Navigation("TagNavigation");
-                });
+        modelBuilder.Entity("TravelGuideCore.Domain.MunicipalityModels.MunicipalityModel", b =>
+            {
+                var municipalityId = b.Property<int>("MunicipalityId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.RouteDistanceModels.RouteDistanceModel", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", null)
-                        .WithMany()
-                        .HasForeignKey("EndLocationId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(municipalityId);
 
-                    b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", null)
-                        .WithMany()
-                        .HasForeignKey("StartLocationId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-                });
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.TaskStartPoints.TaskStartPoint", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.TaskModels.TaskModel", "TaskNavigation")
-                        .WithMany("StartPoints")
-                        .HasForeignKey("TaskId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.HasKey("MunicipalityId");
 
-                    b.Navigation("TaskNavigation");
-                });
+                b.HasIndex("Name")
+                    .IsUnique();
 
-            modelBuilder.Entity("TravelGuideCore.Domain.UrlGraphNodes.UrlGraphNode", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.UrlModels.UrlModel", null)
-                        .WithMany()
-                        .HasForeignKey("FromUrlId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                b.ToTable("Municipalities");
+            });
 
-                    b.HasOne("TravelGuideCore.Domain.UrlModels.UrlModel", null)
-                        .WithMany()
-                        .HasForeignKey("GotUrlId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-                });
+        modelBuilder.Entity("TravelGuideCore.Domain.PlaceModels.PlaceModel", b =>
+            {
+                var placeId = b.Property<int>("PlaceId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.VisitImages.VisitImage", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.VisitModels.VisitModel", "VisitNavigation")
-                        .WithMany("Images")
-                        .HasForeignKey("VisitId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(placeId);
 
-                    b.Navigation("VisitNavigation");
-                });
+                b.Property<string>("Description")
+                    .HasColumnType("nvarchar(max)");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.VisitModels.VisitModel", b =>
-                {
-                    b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", null)
-                        .WithMany()
-                        .HasForeignKey("LocationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                b.Property<int?>("MunicipalityId")
+                    .HasColumnType("int");
 
-                    b.HasOne("TravelGuideCore.Domain.MotorcycleModels.MotorcycleModel", null)
-                        .WithMany()
-                        .HasForeignKey("MotorcycleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
+                b.Property<string>("Name")
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.PlaceModels.PlaceModel", b =>
-                {
-                    b.Navigation("BestSeasons");
+                b.Property<int?>("RegionId")
+                    .HasColumnType("int");
 
-                    b.Navigation("Categories");
+                b.Property<int?>("UrlId")
+                    .HasColumnType("int");
 
-                    b.Navigation("Distances");
+                b.HasKey("PlaceId");
 
-                    b.Navigation("Locations");
+                b.HasIndex("MunicipalityId");
 
-                    b.Navigation("Tags");
-                });
+                b.HasIndex("RegionId");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.TaskModels.TaskModel", b =>
-                {
-                    b.Navigation("StartPoints");
-                });
+                b.HasIndex("UrlId");
 
-            modelBuilder.Entity("TravelGuideCore.Domain.VisitModels.VisitModel", b =>
-                {
-                    b.Navigation("Images");
-                });
+                b.ToTable("Places");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.PlacesByBestSeasons.PlaceByBestSeason", b =>
+            {
+                b.Property<int>("PlaceId")
+                    .HasColumnType("int");
+
+                b.Property<int>("MonthId")
+                    .HasColumnType("int");
+
+                b.HasKey("PlaceId", "MonthId");
+
+                b.HasIndex("MonthId");
+
+                b.ToTable("PlacesByBestSeasons");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.PlacesByCategories.PlaceByCategory", b =>
+            {
+                b.Property<int>("PlaceId")
+                    .HasColumnType("int");
+
+                b.Property<int>("CategoryId")
+                    .HasColumnType("int");
+
+                b.HasKey("PlaceId", "CategoryId");
+
+                b.HasIndex("CategoryId");
+
+                b.ToTable("PlacesByCategories");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.PlacesByLocations.PlaceByLocation", b =>
+            {
+                b.Property<int>("PlaceId")
+                    .HasColumnType("int");
+
+                b.Property<int>("LocationId")
+                    .HasColumnType("int");
+
+                b.HasKey("PlaceId", "LocationId");
+
+                b.HasIndex("LocationId");
+
+                b.ToTable("PlacesByLocations");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.PlacesByTags.PlaceByTag", b =>
+            {
+                b.Property<int>("PlaceId")
+                    .HasColumnType("int");
+
+                b.Property<int>("TagId")
+                    .HasColumnType("int");
+
+                b.HasKey("PlaceId", "TagId");
+
+                b.HasIndex("TagId");
+
+                b.ToTable("PlacesByTags");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.RegionModels.RegionModel", b =>
+            {
+                var regionId = b.Property<int>("RegionId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(regionId);
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.HasKey("RegionId");
+
+                b.HasIndex("Name")
+                    .IsUnique();
+
+                b.ToTable("Regions");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.RouteDistanceModels.RouteDistanceModel", b =>
+            {
+                var routeDistanceId = b.Property<int>("RouteDistanceId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(routeDistanceId);
+
+                b.Property<double>("AirDistance")
+                    .HasColumnType("float");
+
+                b.Property<int>("EndLocationId")
+                    .HasColumnType("int");
+
+                b.Property<double>("RoadDistance")
+                    .HasColumnType("float");
+
+                b.Property<TimeSpan>("RoadTime")
+                    .HasColumnType("time");
+
+                b.Property<int>("StartLocationId")
+                    .HasColumnType("int");
+
+                b.HasKey("RouteDistanceId");
+
+                b.HasIndex("EndLocationId");
+
+                b.HasIndex("StartLocationId", "EndLocationId")
+                    .IsUnique();
+
+                b.ToTable("RouteDistances");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.TagModels.TagModel", b =>
+            {
+                var tagId = b.Property<int>("TagId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(tagId);
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.HasKey("TagId");
+
+                b.HasIndex("Name")
+                    .IsUnique();
+
+                b.ToTable("Tags");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.TaskModels.TaskModel", b =>
+            {
+                var taskId = b.Property<int>("TaskId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(taskId);
+
+                b.Property<string>("TaskName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
+                b.HasKey("TaskId");
+
+                b.HasIndex("TaskName")
+                    .IsUnique();
+
+                b.ToTable("Tasks");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.TaskStartPoints.TaskStartPoint", b =>
+            {
+                var tspId = b.Property<int>("TspId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(tspId);
+
+                b.Property<string>("StartPoint")
+                    .IsRequired()
+                    .HasMaxLength(2048)
+                    .HasColumnType("nvarchar(2048)");
+
+                b.Property<int>("TaskId")
+                    .HasColumnType("int");
+
+                b.HasKey("TspId");
+
+                b.HasIndex("TaskId");
+
+                b.ToTable("TaskStartPoints");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.UrlGraphNodes.UrlGraphNode", b =>
+            {
+                var ugnId = b.Property<int>("UgnId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(ugnId);
+
+                b.Property<int>("FromUrlId")
+                    .HasColumnType("int");
+
+                b.Property<int>("GotUrlId")
+                    .HasColumnType("int");
+
+                b.HasKey("UgnId");
+
+                b.HasIndex("GotUrlId");
+
+                b.HasIndex("FromUrlId", "GotUrlId")
+                    .IsUnique();
+
+                b.ToTable("UrlGraphNodes");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.UrlModels.UrlModel", b =>
+            {
+                var urlId = b.Property<int>("UrlId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(urlId);
+
+                b.Property<int>("State")
+                    .HasColumnType("int");
+
+                b.Property<string>("Url")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<int>("UrlHashCode")
+                    .HasColumnType("int");
+
+                b.HasKey("UrlId");
+
+                b.HasIndex("UrlHashCode");
+
+                b.ToTable("Urls");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.VisitImages.VisitImage", b =>
+            {
+                var visitImageId = b.Property<int>("VisitImageId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(visitImageId);
+
+                b.Property<string>("FileName")
+                    .IsRequired()
+                    .HasMaxLength(260)
+                    .HasColumnType("nvarchar(260)");
+
+                b.Property<int>("VisitId")
+                    .HasColumnType("int");
+
+                b.HasKey("VisitImageId");
+
+                b.HasIndex("VisitId", "FileName")
+                    .IsUnique();
+
+                b.ToTable("VisitImages");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.VisitModels.VisitModel", b =>
+            {
+                var visitId = b.Property<int>("VisitId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(visitId);
+
+                b.Property<string>("Comment")
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
+
+                b.Property<int>("LocationId")
+                    .HasColumnType("int");
+
+                b.Property<int>("MotorcycleId")
+                    .HasColumnType("int");
+
+                b.Property<DateTime>("VisitDate")
+                    .HasColumnType("datetime");
+
+                b.HasKey("VisitId");
+
+                b.HasIndex("LocationId");
+
+                b.HasIndex("MotorcycleId");
+
+                b.ToTable("Visits");
+            });
+
+        modelBuilder.Entity("BackendCarcass.Domain.DataTypes.DataType", b =>
+            {
+                b.HasOne("BackendCarcass.Domain.DataTypes.DataType", "DtManyToManyJoinChildDataTypeNavigation")
+                    .WithMany("ManyToManyJoinChildrenDataTypes")
+                    .HasForeignKey("DtManyToManyJoinChildDataTypeId");
+
+                b.HasOne("BackendCarcass.Domain.DataTypes.DataType", "DtManyToManyJoinParentDataTypeNavigation")
+                    .WithMany("ManyJoinParentDataTypes")
+                    .HasForeignKey("DtManyToManyJoinParentDataTypeId");
+
+                b.HasOne("BackendCarcass.Domain.DataTypes.DataType", "DtParentDataTypeNavigation")
+                    .WithMany("ChildrenDataTypes")
+                    .HasForeignKey("DtParentDataTypeId");
+
+                b.Navigation("DtManyToManyJoinChildDataTypeNavigation");
+
+                b.Navigation("DtManyToManyJoinParentDataTypeNavigation");
+
+                b.Navigation("DtParentDataTypeNavigation");
+            });
+
+        modelBuilder.Entity("BackendCarcass.Domain.EmailVerifications.EmailVerification", b =>
+            {
+                b.HasOne("BackendCarcass.Domain.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("FK_EmailVerifications_Users");
+            });
+
+        modelBuilder.Entity("BackendCarcass.Domain.ManyToManyJoins.ManyToManyJoin", b =>
+            {
+                b.HasOne("BackendCarcass.Domain.DataTypes.DataType", "ChildDataTypeNavigation")
+                    .WithMany("ManyToManyJoinChildTypes")
+                    .HasForeignKey("CtId")
+                    .IsRequired()
+                    .HasConstraintName("FK_ManyToManyJoins_DataTypes_Child");
+
+                b.HasOne("BackendCarcass.Domain.DataTypes.DataType", "ParentDataTypeNavigation")
+                    .WithMany("ManyToManyJoinParentTypes")
+                    .HasForeignKey("PtId")
+                    .IsRequired()
+                    .HasConstraintName("FK_ManyToManyJoins_DataTypes_Parent");
+
+                b.Navigation("ChildDataTypeNavigation");
+
+                b.Navigation("ParentDataTypeNavigation");
+            });
+
+        modelBuilder.Entity("BackendCarcass.Domain.MenuItems.MenuItem", b =>
+            {
+                b.HasOne("BackendCarcass.Domain.MenuGroups.MenuGroup", "MenGroupNavigation")
+                    .WithMany("Menu")
+                    .HasForeignKey("MenGroupId")
+                    .IsRequired();
+
+                b.Navigation("MenGroupNavigation");
+            });
+
+        modelBuilder.Entity("BackendCarcass.Domain.RefreshTokens.RefreshToken", b =>
+            {
+                b.HasOne("BackendCarcass.Domain.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("FK_RefreshTokens_Users");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.DistancesByPlaces.DistanceByPlace", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.FromPointModels.FromPointModel", "FromPointNavigation")
+                    .WithMany()
+                    .HasForeignKey("FromPointId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("TravelGuideCore.Domain.PlaceModels.PlaceModel", "PlaceNavigation")
+                    .WithMany("Distances")
+                    .HasForeignKey("PlaceId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("FromPointNavigation");
+
+                b.Navigation("PlaceNavigation");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.FromPointModels.FromPointModel", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", "LocationNavigation")
+                    .WithMany()
+                    .HasForeignKey("LocationId");
+
+                b.Navigation("LocationNavigation");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.PlaceModels.PlaceModel", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.MunicipalityModels.MunicipalityModel", "MunicipalityNavigation")
+                    .WithMany()
+                    .HasForeignKey("MunicipalityId");
+
+                b.HasOne("TravelGuideCore.Domain.RegionModels.RegionModel", "RegionNavigation")
+                    .WithMany()
+                    .HasForeignKey("RegionId");
+
+                b.HasOne("TravelGuideCore.Domain.UrlModels.UrlModel", "UrlNavigation")
+                    .WithMany()
+                    .HasForeignKey("UrlId");
+
+                b.Navigation("MunicipalityNavigation");
+
+                b.Navigation("RegionNavigation");
+
+                b.Navigation("UrlNavigation");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.PlacesByBestSeasons.PlaceByBestSeason", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.MonthModels.MonthModel", "MonthNavigation")
+                    .WithMany()
+                    .HasForeignKey("MonthId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("TravelGuideCore.Domain.PlaceModels.PlaceModel", "PlaceNavigation")
+                    .WithMany("BestSeasons")
+                    .HasForeignKey("PlaceId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("MonthNavigation");
+
+                b.Navigation("PlaceNavigation");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.PlacesByCategories.PlaceByCategory", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.CategoryModels.CategoryModel", "CategoryNavigation")
+                    .WithMany()
+                    .HasForeignKey("CategoryId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("TravelGuideCore.Domain.PlaceModels.PlaceModel", "PlaceNavigation")
+                    .WithMany("Categories")
+                    .HasForeignKey("PlaceId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("CategoryNavigation");
+
+                b.Navigation("PlaceNavigation");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.PlacesByLocations.PlaceByLocation", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", "LocationNavigation")
+                    .WithMany()
+                    .HasForeignKey("LocationId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("TravelGuideCore.Domain.PlaceModels.PlaceModel", "PlaceNavigation")
+                    .WithMany("Locations")
+                    .HasForeignKey("PlaceId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("LocationNavigation");
+
+                b.Navigation("PlaceNavigation");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.PlacesByTags.PlaceByTag", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.PlaceModels.PlaceModel", "PlaceNavigation")
+                    .WithMany("Tags")
+                    .HasForeignKey("PlaceId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("TravelGuideCore.Domain.TagModels.TagModel", "TagNavigation")
+                    .WithMany()
+                    .HasForeignKey("TagId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("PlaceNavigation");
+
+                b.Navigation("TagNavigation");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.RouteDistanceModels.RouteDistanceModel", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", null)
+                    .WithMany()
+                    .HasForeignKey("EndLocationId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", null)
+                    .WithMany()
+                    .HasForeignKey("StartLocationId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.TaskStartPoints.TaskStartPoint", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.TaskModels.TaskModel", "TaskNavigation")
+                    .WithMany("StartPoints")
+                    .HasForeignKey("TaskId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("TaskNavigation");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.UrlGraphNodes.UrlGraphNode", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.UrlModels.UrlModel", null)
+                    .WithMany()
+                    .HasForeignKey("FromUrlId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("TravelGuideCore.Domain.UrlModels.UrlModel", null)
+                    .WithMany()
+                    .HasForeignKey("GotUrlId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.VisitImages.VisitImage", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.VisitModels.VisitModel", "VisitNavigation")
+                    .WithMany("Images")
+                    .HasForeignKey("VisitId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("VisitNavigation");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.VisitModels.VisitModel", b =>
+            {
+                b.HasOne("TravelGuideCore.Domain.LocationModels.LocationModel", null)
+                    .WithMany()
+                    .HasForeignKey("LocationId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("TravelGuideCore.Domain.MotorcycleModels.MotorcycleModel", null)
+                    .WithMany()
+                    .HasForeignKey("MotorcycleId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BackendCarcass.Domain.DataTypes.DataType", b =>
+            {
+                b.Navigation("ChildrenDataTypes");
+
+                b.Navigation("ManyJoinParentDataTypes");
+
+                b.Navigation("ManyToManyJoinChildTypes");
+
+                b.Navigation("ManyToManyJoinChildrenDataTypes");
+
+                b.Navigation("ManyToManyJoinParentTypes");
+            });
+
+        modelBuilder.Entity("BackendCarcass.Domain.MenuGroups.MenuGroup", b =>
+            {
+                b.Navigation("Menu");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.PlaceModels.PlaceModel", b =>
+            {
+                b.Navigation("BestSeasons");
+
+                b.Navigation("Categories");
+
+                b.Navigation("Distances");
+
+                b.Navigation("Locations");
+
+                b.Navigation("Tags");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.TaskModels.TaskModel", b =>
+            {
+                b.Navigation("StartPoints");
+            });
+
+        modelBuilder.Entity("TravelGuideCore.Domain.VisitModels.VisitModel", b =>
+            {
+                b.Navigation("Images");
+            });
 #pragma warning restore 612, 618
-        }
     }
 }

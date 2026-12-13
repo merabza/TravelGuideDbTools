@@ -21,6 +21,6 @@ public sealed class TravelGuideDesignTimeDbContextFactory : SqlServerDesignTimeD
     protected override TravelGuideDbContext CreateDbContext(DbContextOptions<TravelGuideDbContext> options)
     {
         // ReSharper disable once DisposableConstructor
-        return new TravelGuideDbContext(options);
+        return new TravelGuideDbContext(options, true);
     }
 }
